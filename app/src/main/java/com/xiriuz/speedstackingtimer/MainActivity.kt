@@ -34,7 +34,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var timerText: TextView
     private lateinit var hintText: TextView
     private lateinit var bestText: TextView
-    private lateinit var statusLight: View
+    private lateinit var stageChip: TextView
     private lateinit var leftPad: View
     private lateinit var rightPad: View
 
@@ -68,7 +68,7 @@ class MainActivity : AppCompatActivity() {
         timerText = findViewById(R.id.timerText)
         hintText = findViewById(R.id.hintText)
         bestText = findViewById(R.id.bestText)
-        statusLight = findViewById(R.id.statusLight)
+        stageChip = findViewById(R.id.stageChip)
         leftPad = findViewById(R.id.leftPad)
         rightPad = findViewById(R.id.rightPad)
 
@@ -128,12 +128,12 @@ class MainActivity : AppCompatActivity() {
             State.IDLE -> {
                 timerText.setTextColor(color(R.color.timer_normal))
                 hintText.text = getString(R.string.hint_idle)
-                light(R.color.light_idle)
+                chip(R.string.stage_idle, R.color.light_idle)
                 pads(R.color.pad_idle)
             }
             State.READY -> {
                 hintText.text = getString(R.string.hint_ready)
-                light(R.color.light_ready)
+                chip(R.string.stage_ready, R.color.light_ready)
                 pads(R.color.pad_ready)
             }
             State.SET -> {
@@ -141,12 +141,12 @@ class MainActivity : AppCompatActivity() {
                 timerText.text = formatMs(0)
                 timerText.setTextColor(color(R.color.timer_normal))
                 hintText.text = getString(R.string.hint_set)
-                light(R.color.light_set)
+                chip(R.string.stage_set, R.color.light_set)
                 pads(R.color.pad_set)
             }
             State.GO -> {
                 hintText.text = getString(R.string.hint_go)
-                light(R.color.light_go)
+                chip(R.string.stage_go, R.color.light_go)
                 pads(R.color.pad_go)
                 handler.post(tickRunnable)
             }
@@ -154,7 +154,7 @@ class MainActivity : AppCompatActivity() {
                 timerText.text = formatMs(finalMs)
                 timerText.setTextColor(color(R.color.timer_finish))
                 hintText.text = getString(R.string.hint_finish)
-                light(R.color.light_finish)
+                chip(R.string.stage_finish, R.color.light_finish)
                 pads(R.color.pad_finish)
                 if (bestMs != Long.MAX_VALUE) {
                     bestText.text = getString(R.string.best_format, formatMs(bestMs))
@@ -163,8 +163,9 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun light(colorRes: Int) {
-        statusLight.backgroundTintList = ColorStateList.valueOf(color(colorRes))
+    private fun chip(textRes: Int, colorRes: Int) {
+        stageChip.setText(textRes)
+        stageChip.backgroundTintList = ColorStateList.valueOf(color(colorRes))
     }
 
     private fun pads(colorRes: Int) {

@@ -2,24 +2,24 @@
 <resources>
     <color name="bg">#101014</color>
 
-    <color name="timer_normal">#FFFFFF</color>
-    <color name="timer_finish">#FFD600</color>
+    <color name="timer_normal">#F5F5F7</color>
+    <color name="timer_finish">#FFC107</color>
 
-    <color name="text_hint">#B0BEC5</color>
+    <color name="text_hint">#90A4AE</color>
     <color name="text_best">#FFD54F</color>
+    <color name="chip_text">#FFFFFF</color>
 
-    <color name="light_idle">#3A3A44</color>
-    <color name="light_ready">#00E676</color>
-    <color name="light_set">#FF1744</color>
-    <color name="light_go">#FF1744</color>
-    <color name="light_finish">#FFD600</color>
+    <color name="light_idle">#3A3A46</color>
+    <color name="light_ready">#00B453</color>
+    <color name="light_set">#E53935</color>
+    <color name="light_go">#E53935</color>
+    <color name="light_finish">#F9A825</color>
 
-    <color name="pad_idle">#2A2A34</color>
-    <color name="pad_ready">#2E7D32</color>
-    <color name="pad_set">#B71C1C</color>
-    <color name="pad_go">#B71C1C</color>
+    <color name="pad_idle">#23232E</color>
+    <color name="pad_ready">#00994A</color>
+    <color name="pad_set">#C62828</color>
+    <color name="pad_go">#C62828</color>
     <color name="pad_finish">#F9A825</color>
-    <color name="pad_reset">#263238</color>
 
     <color name="ic_launcher_bg">#1A237E</color>
 </resources>

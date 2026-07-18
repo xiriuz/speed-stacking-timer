@@ -3,7 +3,15 @@
     <string name="app_name">스피드 스태킹 타이머</string>
     <string name="timer_zero">0.000</string>
     <string name="reset">리셋</string>
-    <string name="best_format">최고 기록 %1$s</string>
+    <string name="pad_hand">✋</string>
+    <string name="best_format">🏆 최고 기록 %1$s</string>
+
+    <string name="stage_idle">대기</string>
+    <string name="stage_ready">READY</string>
+    <string name="stage_set">SET</string>
+    <string name="stage_go">GO!</string>
+    <string name="stage_finish">FINISH</string>
+
     <string name="hint_idle">양손을 양쪽 패드에 올리면 준비</string>
     <string name="hint_ready">그대로 2초 유지…</string>
     <string name="hint_set">손을 떼면 시작!</string>
