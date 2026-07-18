@@ -4,9 +4,9 @@
     <string name="timer_zero">0.000</string>
     <string name="reset">리셋</string>
     <string name="best_format">최고 기록 %1$s</string>
-    <string name="hint_idle">양손을 두 패드에 올려 주세요</string>
-    <string name="hint_arming">그대로 잠시 유지…</string>
-    <string name="hint_ready">손을 떼면 시작!</string>
-    <string name="hint_running">멈추려면 양손을 두 패드에 대세요</string>
-    <string name="hint_stopped">양손을 다시 올리면 새 시도</string>
+    <string name="hint_idle">양손을 양쪽 패드에 올리면 준비</string>
+    <string name="hint_ready">그대로 2초 유지…</string>
+    <string name="hint_set">손을 떼면 시작!</string>
+    <string name="hint_go">멈추려면 양손을 패드에 대세요</string>
+    <string name="hint_finish">양손을 다시 올리면 준비</string>
 </resources>

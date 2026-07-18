@@ -18,7 +18,9 @@ import androidx.core.view.WindowInsetsControllerCompat
 
 class MainActivity : AppCompatActivity() {
 
-    private enum class State { IDLE, ARMING, READY, RUNNING, STOPPED }
+    // 0.초기(회색) → 두손 터치 → 1.Ready(초록) → 2초 유지 → 2.Set(빨강)
+    // → 손을 떼면 → 3.Go(빨강, 타이머) → 두손 터치 → 4.종료(노랑) → 두손 터치 → Ready
+    private enum class State { IDLE, READY, SET, GO, FINISH }
 
     private var state = State.IDLE
     private var leftDown = false
@@ -36,15 +38,15 @@ class MainActivity : AppCompatActivity() {
     private lateinit var leftPad: View
     private lateinit var rightPad: View
 
-    private val armRunnable = Runnable {
-        if (state == State.ARMING && leftDown && rightDown) {
-            setState(State.READY)
+    private val setRunnable = Runnable {
+        if (state == State.READY && leftDown && rightDown) {
+            setState(State.SET)
         }
     }
 
     private val tickRunnable = object : Runnable {
         override fun run() {
-            if (state == State.RUNNING) {
+            if (state == State.GO) {
                 timerText.text = formatMs(SystemClock.elapsedRealtime() - startElapsed)
                 handler.postDelayed(this, 16L)
             }
@@ -74,8 +76,9 @@ class MainActivity : AppCompatActivity() {
         bindPad(rightPad, isLeft = false)
 
         findViewById<TextView>(R.id.resetButton).setOnClickListener {
-            handler.removeCallbacks(armRunnable)
+            handler.removeCallbacks(setRunnable)
             finalMs = 0L
+            timerText.text = formatMs(0)
             setState(State.IDLE)
         }
 
@@ -99,22 +102,22 @@ class MainActivity : AppCompatActivity() {
         val none = !leftDown && !rightDown
 
         when (state) {
-            State.IDLE, State.STOPPED -> if (both) {
-                setState(State.ARMING)
-                handler.postDelayed(armRunnable, ARM_HOLD_MS)
+            State.IDLE, State.FINISH -> if (both) {
+                setState(State.READY)
+                handler.postDelayed(setRunnable, SET_HOLD_MS)
             }
-            State.ARMING -> if (!both) {
-                handler.removeCallbacks(armRunnable)
-                setState(if (finalMs > 0) State.STOPPED else State.IDLE)
+            State.READY -> if (!both) {
+                handler.removeCallbacks(setRunnable)
+                setState(State.IDLE)
             }
-            State.READY -> if (none) {
+            State.SET -> if (none) {
                 startElapsed = SystemClock.elapsedRealtime()
-                setState(State.RUNNING)
+                setState(State.GO)
             }
-            State.RUNNING -> if (both) {
+            State.GO -> if (both) {
                 finalMs = SystemClock.elapsedRealtime() - startElapsed
                 if (finalMs < bestMs) bestMs = finalMs
-                setState(State.STOPPED)
+                setState(State.FINISH)
             }
         }
     }
@@ -123,37 +126,36 @@ class MainActivity : AppCompatActivity() {
         state = newState
         when (newState) {
             State.IDLE -> {
-                timerText.text = formatMs(0)
                 timerText.setTextColor(color(R.color.timer_normal))
                 hintText.text = getString(R.string.hint_idle)
-                light(R.color.light_off)
+                light(R.color.light_idle)
                 pads(R.color.pad_idle)
             }
-            State.ARMING -> {
-                hintText.text = getString(R.string.hint_arming)
-                light(R.color.light_arming)
-                pads(R.color.pad_arming)
-            }
             State.READY -> {
-                finalMs = 0L
-                timerText.text = formatMs(0)
-                timerText.setTextColor(color(R.color.timer_normal))
                 hintText.text = getString(R.string.hint_ready)
                 light(R.color.light_ready)
                 pads(R.color.pad_ready)
             }
-            State.RUNNING -> {
-                hintText.text = getString(R.string.hint_running)
-                light(R.color.light_running)
-                pads(R.color.pad_idle)
+            State.SET -> {
+                finalMs = 0L
+                timerText.text = formatMs(0)
+                timerText.setTextColor(color(R.color.timer_normal))
+                hintText.text = getString(R.string.hint_set)
+                light(R.color.light_set)
+                pads(R.color.pad_set)
+            }
+            State.GO -> {
+                hintText.text = getString(R.string.hint_go)
+                light(R.color.light_go)
+                pads(R.color.pad_go)
                 handler.post(tickRunnable)
             }
-            State.STOPPED -> {
+            State.FINISH -> {
                 timerText.text = formatMs(finalMs)
-                timerText.setTextColor(color(R.color.timer_stopped))
-                hintText.text = getString(R.string.hint_stopped)
-                light(R.color.light_stopped)
-                pads(R.color.pad_stopped)
+                timerText.setTextColor(color(R.color.timer_finish))
+                hintText.text = getString(R.string.hint_finish)
+                light(R.color.light_finish)
+                pads(R.color.pad_finish)
                 if (bestMs != Long.MAX_VALUE) {
                     bestText.text = getString(R.string.best_format, formatMs(bestMs))
                 }
@@ -186,6 +188,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     companion object {
-        private const val ARM_HOLD_MS = 500L
+        private const val SET_HOLD_MS = 2000L
     }
 }

@@ -3,21 +3,22 @@
     <color name="bg">#101014</color>
 
     <color name="timer_normal">#FFFFFF</color>
-    <color name="timer_stopped">#EF5350</color>
+    <color name="timer_finish">#FFD600</color>
 
     <color name="text_hint">#B0BEC5</color>
     <color name="text_best">#FFD54F</color>
 
-    <color name="light_off">#3A3A44</color>
-    <color name="light_arming">#FFB300</color>
+    <color name="light_idle">#3A3A44</color>
     <color name="light_ready">#00E676</color>
-    <color name="light_running">#42A5F5</color>
-    <color name="light_stopped">#FF1744</color>
+    <color name="light_set">#FF1744</color>
+    <color name="light_go">#FF1744</color>
+    <color name="light_finish">#FFD600</color>
 
     <color name="pad_idle">#2A2A34</color>
-    <color name="pad_arming">#8D6E63</color>
     <color name="pad_ready">#2E7D32</color>
-    <color name="pad_stopped">#B71C1C</color>
+    <color name="pad_set">#B71C1C</color>
+    <color name="pad_go">#B71C1C</color>
+    <color name="pad_finish">#F9A825</color>
     <color name="pad_reset">#263238</color>
 
     <color name="ic_launcher_bg">#1A237E</color>
